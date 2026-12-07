@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/NetworkInstance.php';
 
-class MCVNetworkPresence extends MCVNetworkInstance
+class NetzwerkAnwesenheit extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNPRES';
     protected const ENDPOINT = '';
@@ -13,7 +13,7 @@ class MCVNetworkPresence extends MCVNetworkInstance
 
     protected const MAX_CLIENTS = 100;
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
         $this->RegisterVariableBoolean('Present', 'Mindestens ein Gerät anwesend', '~Presence');

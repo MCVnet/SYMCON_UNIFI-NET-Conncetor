@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/NetworkInstance.php';
 
-class MCVNetworkPoe extends MCVNetworkInstance
+class NetzwerkPoEPort extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNPOE';
     protected const ENDPOINT = 'device';

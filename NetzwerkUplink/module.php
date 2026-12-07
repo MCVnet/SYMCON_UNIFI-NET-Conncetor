@@ -4,20 +4,21 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/NetworkInstance.php';
 
-class MCVNetworkHardware extends MCVNetworkInstance
+class NetzwerkUplink extends MCVNetworkInstance
 {
-    protected const PREFIX = 'MCVNHW';
-    protected const ENDPOINT = 'device';
+    protected const PREFIX = 'MCVNWAN';
+    protected const ENDPOINT = '';
     protected const FIELDS = ['Device' => ''];
+
 
     protected function readData(): array
     {
+        $result = ['wanInterfaces' => $this->query('wans')];
         $device = trim($this->ReadPropertyString('Device'));
-        if ($device === '') {
-            return $this->query('devices');
+        if ($device !== '') {
+            $result['gatewayUplink'] = $this->query('statistics', $device)['uplink'] ?? null;
         }
-        $details = $this->query('device', $device);
-        return ['device' => $details, 'statistics' => $this->query('statistics', $device)];
+        return $result;
     }
 
     public function Refresh(): string

@@ -9,7 +9,7 @@ abstract class MCVNetworkInstance extends IPSModule
     protected const ENDPOINT = '';
     protected const FIELDS = [];
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
         $this->RegisterPropertyInteger('Gateway', 0);
@@ -27,7 +27,7 @@ abstract class MCVNetworkInstance extends IPSModule
         $this->RegisterTimer('Poll', 0, static::PREFIX . '_Refresh($_IPS["TARGET"]);');
     }
 
-    public function ApplyChanges()
+    public function ApplyChanges(): void
     {
         parent::ApplyChanges();
         $this->SetTimerInterval('Poll', $this->ReadPropertyInteger('Gateway') > 0

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/NetworkInstance.php';
 
-class MCVNetworkClient extends MCVNetworkInstance
+class NetzwerkClient extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNCLIENT';
     protected const ENDPOINT = '';
@@ -19,7 +19,7 @@ class MCVNetworkClient extends MCVNetworkInstance
         return $client;
     }
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
         $this->RegisterVariableBoolean('Connected', 'Verbunden', '~Switch');

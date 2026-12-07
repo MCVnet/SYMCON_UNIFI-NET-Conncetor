@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../libs/NetworkInstance.php';
 
-class MCVNetworkAcl extends MCVNetworkInstance
+class NetzwerkClientsperre extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNACL';
     protected const ENDPOINT = 'acl';
