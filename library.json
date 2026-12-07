@@ -1,0 +1,12 @@
+{
+    "id": "{22328395-0F9A-4FA0-9683-410955BCEA94}",
+    "author": "Matthias Vogel",
+    "name": "UniFi Network Connector",
+    "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor",
+    "compatibility": {
+        "version": "9.0"
+    },
+    "version": "0.1",
+    "build": 1,
+    "date": 0
+}

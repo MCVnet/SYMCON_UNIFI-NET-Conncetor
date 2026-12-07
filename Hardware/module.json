@@ -1,0 +1,12 @@
+{
+    "id": "{333DADFE-CE78-4BA4-B56F-477BFC5C698E}",
+    "name": "Netzwerk-Hardware",
+    "type": 3,
+    "vendor": "MCVnet",
+    "aliases": [],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "MCVNHW",
+    "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
+}

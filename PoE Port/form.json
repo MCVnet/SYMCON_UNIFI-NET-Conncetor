@@ -1,0 +1,58 @@
+{
+    "elements": [
+        {
+            "type": "SelectInstance",
+            "name": "Gateway",
+            "caption": "Network API-Verbindung",
+            "moduleID": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Device",
+            "caption": "Geräte-ID (UUID)"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "Port",
+            "caption": "UniFi-Portindex",
+            "minimum": 1
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "Interval",
+            "caption": "Abrufintervall (Sekunden)",
+            "minimum": 30,
+            "maximum": 86400
+        },
+        {
+            "type": "Label",
+            "caption": "Autor: Matthias Vogel"
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Jetzt aktualisieren",
+            "onClick": "echo MCVNPOE_Refresh($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "PoE neu starten",
+            "confirm": "PoE-Stromversorgung dieses Ports kurz unterbrechen?",
+            "onClick": "echo MCVNPOE_RestartPort($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Dokumentation auf GitHub",
+            "link": true,
+            "onClick": "echo 'https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor#readme';"
+        }
+    ],
+    "status": [
+        {
+            "code": 201,
+            "icon": "error",
+            "caption": "Network-Abfrage fehlgeschlagen"
+        }
+    ]
+}

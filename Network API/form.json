@@ -1,0 +1,43 @@
+{
+    "elements": [
+        {
+            "type": "ValidationTextBox",
+            "name": "Console",
+            "caption": "HTTPS-Adresse der UniFi-Konsole"
+        },
+        {
+            "type": "PasswordTextBox",
+            "name": "ApiKey",
+            "caption": "Network API-Schlüssel"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Site",
+            "caption": "Site-ID (UUID)"
+        },
+        {
+            "type": "Label",
+            "caption": "Autor: Matthias Vogel"
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Sites anzeigen",
+            "onClick": "echo MCVNET_Discover($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Dokumentation auf GitHub",
+            "link": true,
+            "onClick": "echo 'https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor#readme';"
+        }
+    ],
+    "status": [
+        {
+            "code": 201,
+            "icon": "error",
+            "caption": "Network-Abfrage fehlgeschlagen"
+        }
+    ]
+}

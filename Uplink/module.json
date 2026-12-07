@@ -1,0 +1,12 @@
+{
+    "id": "{AB005DEE-5082-4700-B4FC-BEA4C405B3C6}",
+    "name": "Netzwerk-Uplink",
+    "type": 3,
+    "vendor": "MCVnet",
+    "aliases": [],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "MCVNWAN",
+    "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
+}

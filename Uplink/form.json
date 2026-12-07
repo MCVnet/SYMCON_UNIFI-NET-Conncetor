@@ -1,0 +1,46 @@
+{
+    "elements": [
+        {
+            "type": "SelectInstance",
+            "name": "Gateway",
+            "caption": "Network API-Verbindung",
+            "moduleID": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Device",
+            "caption": "Gateway-Geräte-ID für Uplink-Statistik (optional)"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "Interval",
+            "caption": "Abrufintervall (Sekunden)",
+            "minimum": 30,
+            "maximum": 86400
+        },
+        {
+            "type": "Label",
+            "caption": "Autor: Matthias Vogel"
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Jetzt aktualisieren",
+            "onClick": "echo MCVNWAN_Refresh($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Dokumentation auf GitHub",
+            "link": true,
+            "onClick": "echo 'https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor#readme';"
+        }
+    ],
+    "status": [
+        {
+            "code": 201,
+            "icon": "error",
+            "caption": "Network-Abfrage fehlgeschlagen"
+        }
+    ]
+}

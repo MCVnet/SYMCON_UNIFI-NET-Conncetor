@@ -1,0 +1,12 @@
+{
+    "id": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}",
+    "name": "Network API-Verbindung",
+    "type": 3,
+    "vendor": "MCVnet",
+    "aliases": [],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "MCVNET",
+    "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
+}
