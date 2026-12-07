@@ -4,12 +4,14 @@
             "type": "SelectInstance",
             "name": "Gateway",
             "caption": "Network API-Verbindung",
-            "moduleID": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+            "validModules": [
+                "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+            ]
         },
         {
             "type": "ValidationTextBox",
-            "name": "Rule",
-            "caption": "ID der vorbereiteten MAC-Sperrregel (UUID)"
+            "name": "Device",
+            "caption": "Geräte-ID für Details (optional)"
         },
         {
             "type": "NumberSpinner",
@@ -27,19 +29,7 @@
         {
             "type": "Button",
             "caption": "Jetzt aktualisieren",
-            "onClick": "echo MCVNACL_Refresh($id);"
-        },
-        {
-            "type": "Button",
-            "caption": "Sperre aktivieren",
-            "confirm": "Die konfigurierte MAC-Sperrregel aktivieren?",
-            "onClick": "echo MCVNACL_SetBlocked($id, true);"
-        },
-        {
-            "type": "Button",
-            "caption": "Sperre aufheben",
-            "confirm": "Die konfigurierte MAC-Sperrregel deaktivieren?",
-            "onClick": "echo MCVNACL_SetBlocked($id, false);"
+            "onClick": "echo MCVNHW_Refresh($id);"
         },
         {
             "type": "Button",

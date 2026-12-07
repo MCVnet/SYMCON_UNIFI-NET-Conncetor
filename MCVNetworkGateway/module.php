@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/NetworkApi.php';
+require_once __DIR__ . '/../libs/NetworkApi.php';
 
 class MCVNetworkGateway extends IPSModule
 {

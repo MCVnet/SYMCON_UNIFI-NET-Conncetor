@@ -1,12 +1,12 @@
 {
-    "id": "{2CE45A11-996B-4E04-AF2F-A384A6D09236}",
-    "name": "Netzwerk-Clientliste",
+    "id": "{35B308E2-ADF0-4EBF-97DC-72BB3936BB69}",
+    "name": "Netzwerk Clientsperre",
     "type": 3,
     "vendor": "MCVnet",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],
     "implemented": [],
-    "prefix": "MCVNLIST",
+    "prefix": "MCVNACL",
     "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
 }

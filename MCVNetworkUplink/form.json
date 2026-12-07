@@ -4,12 +4,14 @@
             "type": "SelectInstance",
             "name": "Gateway",
             "caption": "Network API-Verbindung",
-            "moduleID": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+            "validModules": [
+                "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+            ]
         },
         {
             "type": "ValidationTextBox",
-            "name": "MacAddresses",
-            "caption": "MAC-Adressen (durch Leerzeichen oder Komma getrennt)"
+            "name": "Device",
+            "caption": "Gateway-Geräte-ID für Uplink-Statistik (optional)"
         },
         {
             "type": "NumberSpinner",
@@ -27,7 +29,7 @@
         {
             "type": "Button",
             "caption": "Jetzt aktualisieren",
-            "onClick": "echo MCVNPRES_Refresh($id);"
+            "onClick": "echo MCVNWAN_Refresh($id);"
         },
         {
             "type": "Button",

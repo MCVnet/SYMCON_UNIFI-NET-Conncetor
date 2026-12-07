@@ -1,12 +1,12 @@
 {
-    "id": "{35B308E2-ADF0-4EBF-97DC-72BB3936BB69}",
-    "name": "Netzwerk-Clientsperre",
+    "id": "{047D9613-33E1-4E73-A5ED-8974D9371E4C}",
+    "name": "Netzwerk PoE Port",
     "type": 3,
     "vendor": "MCVnet",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],
     "implemented": [],
-    "prefix": "MCVNACL",
+    "prefix": "MCVNPOE",
     "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
 }

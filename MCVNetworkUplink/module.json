@@ -1,12 +1,12 @@
 {
-    "id": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}",
-    "name": "Network API-Verbindung",
+    "id": "{AB005DEE-5082-4700-B4FC-BEA4C405B3C6}",
+    "name": "Netzwerk Uplink",
     "type": 3,
     "vendor": "MCVnet",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],
     "implemented": [],
-    "prefix": "MCVNET",
+    "prefix": "MCVNWAN",
     "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
 }

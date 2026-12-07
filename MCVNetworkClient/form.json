@@ -4,18 +4,14 @@
             "type": "SelectInstance",
             "name": "Gateway",
             "caption": "Network API-Verbindung",
-            "moduleID": "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+            "validModules": [
+                "{1BA8599C-A9FB-4B8F-937C-413733778AA8}"
+            ]
         },
         {
             "type": "ValidationTextBox",
-            "name": "Device",
-            "caption": "Geräte-ID (UUID)"
-        },
-        {
-            "type": "NumberSpinner",
-            "name": "Port",
-            "caption": "UniFi-Portindex",
-            "minimum": 1
+            "name": "MacAddresses",
+            "caption": "MAC-Adresse"
         },
         {
             "type": "NumberSpinner",
@@ -33,13 +29,7 @@
         {
             "type": "Button",
             "caption": "Jetzt aktualisieren",
-            "onClick": "echo MCVNPOE_Refresh($id);"
-        },
-        {
-            "type": "Button",
-            "caption": "PoE neu starten",
-            "confirm": "PoE-Stromversorgung dieses Ports kurz unterbrechen?",
-            "onClick": "echo MCVNPOE_RestartPort($id);"
+            "onClick": "echo MCVNCLIENT_Refresh($id);"
         },
         {
             "type": "Button",

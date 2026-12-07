@@ -1,12 +1,12 @@
 {
-    "id": "{425E44FD-4870-4DDB-A7E2-3EA8248A5A99}",
-    "name": "Netzwerk-Client",
+    "id": "{16022481-4CC4-4A89-8E9C-8F24F968CC91}",
+    "name": "Netzwerk Anwesenheit",
     "type": 3,
     "vendor": "MCVnet",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],
     "implemented": [],
-    "prefix": "MCVNCLIENT",
+    "prefix": "MCVNPRES",
     "url": "https://github.com/MCVnet/SYMCON_UNIFI-NET-Conncetor"
 }
