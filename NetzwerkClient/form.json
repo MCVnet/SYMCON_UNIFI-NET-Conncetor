@@ -21,6 +21,35 @@
             "maximum": 86400
         },
         {
+            "type": "Select",
+            "name": "ConnectionType",
+            "caption": "Verbindungstyp",
+            "options": [
+                {
+                    "caption": "Alle",
+                    "value": ""
+                },
+                {
+                    "caption": "LAN",
+                    "value": "WIRED"
+                },
+                {
+                    "caption": "WLAN",
+                    "value": "WIRELESS"
+                }
+            ]
+        },
+        {
+            "type": "CheckBox",
+            "name": "NetworkData",
+            "caption": "Netzwerkdaten ausgeben"
+        },
+        {
+            "type": "CheckBox",
+            "name": "ConnectionData",
+            "caption": "Verbindungsdaten ausgeben"
+        },
+        {
             "type": "Label",
             "caption": "Autor: Matthias Vogel"
         }

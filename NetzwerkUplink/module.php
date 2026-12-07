@@ -8,14 +8,20 @@ class NetzwerkUplink extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNWAN';
     protected const ENDPOINT = '';
-    protected const FIELDS = ['Device' => ''];
+    protected const FIELDS = ['Device' => '', 'WanInterfaces' => true, 'UplinkStatistics' => true, 'ApplicationVersion' => false];
 
 
     protected function readData(): array
     {
-        $result = ['wanInterfaces' => $this->query('wans')];
+        $result = [];
+        if ($this->ReadPropertyBoolean('WanInterfaces')) {
+            $result['wanInterfaces'] = $this->query('wans');
+        }
+        if ($this->ReadPropertyBoolean('ApplicationVersion')) {
+            $result['applicationVersion'] = $this->query('info')['applicationVersion'] ?? null;
+        }
         $device = trim($this->ReadPropertyString('Device'));
-        if ($device !== '') {
+        if ($device !== '' && $this->ReadPropertyBoolean('UplinkStatistics')) {
             $result['gatewayUplink'] = $this->query('statistics', $device)['uplink'] ?? null;
         }
         return $result;

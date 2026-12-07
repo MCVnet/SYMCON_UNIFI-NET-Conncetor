@@ -8,7 +8,7 @@ class NetzwerkAnwesenheit extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNPRES';
     protected const ENDPOINT = '';
-    protected const FIELDS = ['MacAddresses' => ''];
+    protected const FIELDS = ['MacAddresses' => '', 'ConnectionType' => '', 'UpdatePresence' => true];
 
 
     protected const MAX_CLIENTS = 100;
@@ -24,7 +24,9 @@ class NetzwerkAnwesenheit extends MCVNetworkInstance
     {
         $clients = $this->selectedClients();
         $count = count(array_filter($clients, static fn (array $client): bool => $client['connected']));
-        $this->SetValue('Present', $count > 0);
+        if ($this->ReadPropertyBoolean('UpdatePresence')) {
+            $this->SetValue('Present', $count > 0);
+        }
         $this->SetValue('PresentCount', $count);
         return $clients;
     }

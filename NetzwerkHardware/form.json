@@ -21,6 +21,34 @@
             "maximum": 86400
         },
         {
+            "type": "Select",
+            "name": "DeviceType",
+            "caption": "Gerätetyp",
+            "options": [
+                {
+                    "caption": "Alle",
+                    "value": ""
+                },
+                {
+                    "caption": "Gateway",
+                    "value": "gateway"
+                },
+                {
+                    "caption": "Switch",
+                    "value": "switching"
+                },
+                {
+                    "caption": "Access Point",
+                    "value": "accessPoint"
+                }
+            ]
+        },
+        {
+            "type": "CheckBox",
+            "name": "DeviceStatistics",
+            "caption": "CPU, Speicher und Uplink-Statistik abrufen"
+        },
+        {
             "type": "Label",
             "caption": "Autor: Matthias Vogel"
         }

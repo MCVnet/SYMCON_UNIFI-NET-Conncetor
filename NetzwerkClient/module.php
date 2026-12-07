@@ -8,7 +8,7 @@ class NetzwerkClient extends MCVNetworkInstance
 {
     protected const PREFIX = 'MCVNCLIENT';
     protected const ENDPOINT = '';
-    protected const FIELDS = ['MacAddresses' => ''];
+    protected const FIELDS = ['MacAddresses' => '', 'ConnectionType' => '', 'NetworkData' => true, 'ConnectionData' => true];
 
     protected const MAX_CLIENTS = 1;
 
@@ -16,7 +16,7 @@ class NetzwerkClient extends MCVNetworkInstance
     {
         $client = $this->selectedClients()[0];
         $this->SetValue('Connected', $client['connected']);
-        return $client;
+        return $this->clientData($client);
     }
 
     public function Create(): void

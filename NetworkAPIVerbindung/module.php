@@ -28,7 +28,22 @@ class NetworkAPIVerbindung extends IPSModule
     public function Query(string $operation, string $target, int $port, bool $enabled): array
     {
         $api = $this->api();
-        $site = '/sites/' . MCVNetworkApi::id(trim($this->ReadPropertyString('Site')));
+        if ($operation === 'info') {
+            return $api->request('/info');
+        }
+        $siteId = trim($this->ReadPropertyString('Site'));
+        if ($siteId === '') {
+            $sites = $api->list('/sites');
+            if (count($sites) !== 1 || !is_string($sites[0]['id'] ?? null)) {
+                throw new RuntimeException('Bitte in der Network API Verbindung über „Sites anzeigen“ die gewünschte Site-ID ermitteln und speichern.');
+            }
+            $siteId = $sites[0]['id'];
+        }
+        try {
+            $site = '/sites/' . MCVNetworkApi::id($siteId);
+        } catch (InvalidArgumentException $error) {
+            throw new InvalidArgumentException('Die Site-ID der Network API Verbindung muss eine UUID sein.', 0, $error);
+        }
 
         return match ($operation) {
             'clients', 'wans', 'devices' => $api->list($site . '/' . $operation),

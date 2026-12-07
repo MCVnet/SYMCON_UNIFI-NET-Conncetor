@@ -15,7 +15,9 @@ abstract class MCVNetworkInstance extends IPSModule
         $this->RegisterPropertyInteger('Gateway', 0);
         $this->RegisterPropertyInteger('Interval', 60);
         foreach (static::FIELDS as $name => $default) {
-            if (is_int($default)) {
+            if (is_bool($default)) {
+                $this->RegisterPropertyBoolean($name, $default);
+            } elseif (is_int($default)) {
                 $this->RegisterPropertyInteger($name, $default);
             } else {
                 $this->RegisterPropertyString($name, $default);
@@ -89,6 +91,23 @@ abstract class MCVNetworkInstance extends IPSModule
         return $message;
     }
 
+    protected function clientData(array $client): array
+    {
+        if (!$this->ReadPropertyBoolean('NetworkData')) {
+            unset($client['ipAddress'], $client['uplinkDeviceId'], $client['access']);
+        }
+        if (!$this->ReadPropertyBoolean('ConnectionData')) {
+            unset($client['type'], $client['connectedAt']);
+        }
+        return $client;
+    }
+
+    protected function clientMatchesType(array $client): bool
+    {
+        $type = $this->ReadPropertyString('ConnectionType');
+        return $type === '' || ($client['type'] ?? '') === $type;
+    }
+
     protected function selectedClients(): array
     {
         $configured = preg_split('/[\s,;]+/', strtolower(trim($this->ReadPropertyString('MacAddresses'))), -1, PREG_SPLIT_NO_EMPTY);
@@ -105,7 +124,7 @@ abstract class MCVNetworkInstance extends IPSModule
         }
         foreach ($this->query('clients') as $client) {
             $mac = strtolower($client['macAddress'] ?? '');
-            if (isset($clients[$mac])) {
+            if (isset($clients[$mac]) && $this->clientMatchesType($client)) {
                 $clients[$mac] = ['connected' => true] + $client;
             }
         }

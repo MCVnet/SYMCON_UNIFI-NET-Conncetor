@@ -13,7 +13,7 @@
         {
             "type": "ValidationTextBox",
             "name": "Site",
-            "caption": "Site-ID (UUID)"
+            "caption": "Site-ID (bei genau einer Site optional)"
         },
         {
             "type": "ValidationTextBox",

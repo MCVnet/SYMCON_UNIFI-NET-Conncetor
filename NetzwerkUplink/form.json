@@ -21,6 +21,21 @@
             "maximum": 86400
         },
         {
+            "type": "CheckBox",
+            "name": "WanInterfaces",
+            "caption": "WAN-Schnittstellen abrufen"
+        },
+        {
+            "type": "CheckBox",
+            "name": "UplinkStatistics",
+            "caption": "Gateway-Uplink abrufen"
+        },
+        {
+            "type": "CheckBox",
+            "name": "ApplicationVersion",
+            "caption": "UniFi-Network-Version abrufen"
+        },
+        {
             "type": "Label",
             "caption": "Autor: Matthias Vogel"
         }
