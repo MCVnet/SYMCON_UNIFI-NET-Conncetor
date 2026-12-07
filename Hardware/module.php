@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../src/NetworkInstance.php';
+require_once __DIR__ . '/../Network API/NetworkInstance.php';
 
 class MCVNetworkHardware extends MCVNetworkInstance
 {
