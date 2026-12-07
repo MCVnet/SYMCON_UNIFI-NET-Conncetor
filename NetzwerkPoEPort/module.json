@@ -2,7 +2,7 @@
     "id": "{047D9613-33E1-4E73-A5ED-8974D9371E4C}",
     "name": "Netzwerk PoE Port",
     "type": 3,
-    "vendor": "MCVnet",
+    "vendor": "UniFi",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],

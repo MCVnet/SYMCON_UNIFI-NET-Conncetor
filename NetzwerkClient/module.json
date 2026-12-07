@@ -2,7 +2,7 @@
     "id": "{425E44FD-4870-4DDB-A7E2-3EA8248A5A99}",
     "name": "Netzwerk Client",
     "type": 3,
-    "vendor": "MCVnet",
+    "vendor": "UniFi",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],

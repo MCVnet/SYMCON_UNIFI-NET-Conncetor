@@ -2,7 +2,7 @@
     "id": "{333DADFE-CE78-4BA4-B56F-477BFC5C698E}",
     "name": "Netzwerk Hardware",
     "type": 3,
-    "vendor": "MCVnet",
+    "vendor": "UniFi",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],

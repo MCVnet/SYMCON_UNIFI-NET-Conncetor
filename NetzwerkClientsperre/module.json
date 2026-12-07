@@ -2,7 +2,7 @@
     "id": "{35B308E2-ADF0-4EBF-97DC-72BB3936BB69}",
     "name": "Netzwerk Clientsperre",
     "type": 3,
-    "vendor": "MCVnet",
+    "vendor": "UniFi",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],

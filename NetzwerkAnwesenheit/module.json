@@ -2,7 +2,7 @@
     "id": "{16022481-4CC4-4A89-8E9C-8F24F968CC91}",
     "name": "Netzwerk Anwesenheit",
     "type": 3,
-    "vendor": "MCVnet",
+    "vendor": "UniFi",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],

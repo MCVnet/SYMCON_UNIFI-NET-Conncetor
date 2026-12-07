@@ -2,7 +2,7 @@
     "id": "{AB005DEE-5082-4700-B4FC-BEA4C405B3C6}",
     "name": "Netzwerk Uplink",
     "type": 3,
-    "vendor": "MCVnet",
+    "vendor": "UniFi",
     "aliases": [],
     "parentRequirements": [],
     "childRequirements": [],
