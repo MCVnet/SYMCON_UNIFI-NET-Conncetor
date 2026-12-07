@@ -12,6 +12,8 @@ class NetworkAPIVerbindung extends IPSModule
         $this->RegisterPropertyString('Console', '');
         $this->RegisterPropertyString('ApiKey', '');
         $this->RegisterPropertyString('Site', '');
+        $this->RegisterPropertyString('TrustedCertificate', '');
+        $this->RegisterPropertyString('ConsoleIp', '');
     }
 
     public function Discover(): string
@@ -40,7 +42,12 @@ class NetworkAPIVerbindung extends IPSModule
 
     private function api(): MCVNetworkApi
     {
-        return new MCVNetworkApi(trim($this->ReadPropertyString('Console')), trim($this->ReadPropertyString('ApiKey')));
+        return new MCVNetworkApi(
+            trim($this->ReadPropertyString('Console')),
+            trim($this->ReadPropertyString('ApiKey')),
+            trim($this->ReadPropertyString('TrustedCertificate')),
+            trim($this->ReadPropertyString('ConsoleIp'))
+        );
     }
 
     private function macRule(MCVNetworkApi $api, string $path, ?bool $enabled): array

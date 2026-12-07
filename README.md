@@ -12,6 +12,10 @@ IP-Symcon-Modul für die lokale UniFi Network Integration API. Autor ist Matthia
 
 Vorausgesetzt wird IP-Symcon 9.0 mit PHP-cURL sowie eine UniFi-Konsole, die die lokale Network Integration API für die verwendete Funktion anbietet. Die API-Verträge wurden gegen die [Network-Dokumentation 11.1.61](https://developer.ui.com/network/v11.1.61/gettingstarted) geprüft.
 
+## Lokales oder selbst signiertes Zertifikat
+
+Als HTTPS-Adresse einen Namen aus dem Zertifikat verwenden, beispielsweise `https://unifi.local`. Ist der Name vom Symcon-Server aus nicht auflösbar, die Adresse der Konsole zusätzlich unter **Lokale IPv4-Adresse** eintragen. Im Feld **TLS-Vertrauenszertifikat** das öffentliche, aus einer vertrauenswürdigen Quelle bezogene Zertifikat im PEM-Format hinterlegen. Bei einer eigenen Zertifizierungsstelle deren CA-Zertifikat verwenden. Zertifikatskette und HTTPS-Name werden weiterhin geprüft.
+
 ## Instanzen
 
 | Instanz | Funktion |

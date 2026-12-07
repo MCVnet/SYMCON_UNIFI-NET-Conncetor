@@ -5,9 +5,14 @@ declare(strict_types=1);
 final class MCVNetworkApi
 {
     private string $baseUrl;
+    private array $tlsOptions = [];
 
-    public function __construct(string $console, private string $apiKey)
-    {
+    public function __construct(
+        string $console,
+        private string $apiKey,
+        string $trustedCertificate = '',
+        string $consoleIp = ''
+    ) {
         $parts = parse_url($console);
         if (!filter_var($console, FILTER_VALIDATE_URL) || !is_array($parts)
             || ($parts['scheme'] ?? '') !== 'https'
@@ -19,6 +24,27 @@ final class MCVNetworkApi
             throw new InvalidArgumentException('Gültigen API-Schlüssel eingeben.');
         }
         $this->baseUrl = rtrim($console, '/') . '/proxy/network/integration/v1';
+        if ($trustedCertificate !== '') {
+            if (!defined('CURLOPT_CAINFO_BLOB') || !function_exists('openssl_x509_read')) {
+                throw new RuntimeException('Dieses Symcon unterstützt kein eigenes TLS-Vertrauenszertifikat.');
+            }
+            if (!preg_match('/\A(?:-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+\/=\s]+-----END CERTIFICATE-----\s*)+\z/', $trustedCertificate)
+                || openssl_x509_read($trustedCertificate) === false) {
+                throw new InvalidArgumentException('Bitte ein öffentliches Zertifikat im PEM-Format einfügen.');
+            }
+            $this->tlsOptions[CURLOPT_CAINFO_BLOB] = $trustedCertificate . "\n";
+        }
+        if ($consoleIp !== '') {
+            $host = $parts['host'];
+            if (!filter_var($consoleIp, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
+                || !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
+                || filter_var($host, FILTER_VALIDATE_IP)) {
+                throw new InvalidArgumentException('Für die direkte Verbindung einen DNS-Namen in der HTTPS-Adresse und eine lokale IPv4-Adresse angeben.');
+            }
+            $port = $parts['port'] ?? 443;
+            $this->tlsOptions[CURLOPT_RESOLVE] = [$host . ':' . $port . ':' . $consoleIp];
+            $this->tlsOptions[CURLOPT_NOPROXY] = $host;
+        }
     }
 
     public static function id(string $value): string
@@ -45,11 +71,16 @@ final class MCVNetworkApi
         if ($payload !== null) {
             $options[CURLOPT_POSTFIELDS] = json_encode($payload, JSON_THROW_ON_ERROR);
         }
-        curl_setopt_array($curl, $options);
+        if (!curl_setopt_array($curl, $options + $this->tlsOptions)) {
+            throw new RuntimeException('TLS-Optionen konnten nicht angewendet werden.');
+        }
         $body = curl_exec($curl);
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         $error = curl_errno($curl);
         if ($body === false) {
+            if ($error === 60) {
+                throw new RuntimeException('TLS-Zertifikat der UniFi-Konsole nicht verifiziert. HTTPS-Namen und Vertrauenszertifikat prüfen (cURL 60).');
+            }
             throw new RuntimeException('Verbindung zur UniFi-Konsole fehlgeschlagen (cURL ' . $error . ').');
         }
         if ($status < 200 || $status >= 300) {

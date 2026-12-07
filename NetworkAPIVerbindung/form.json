@@ -16,6 +16,17 @@
             "caption": "Site-ID (UUID)"
         },
         {
+            "type": "ValidationTextBox",
+            "name": "ConsoleIp",
+            "caption": "Lokale IPv4-Adresse (optional)"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "TrustedCertificate",
+            "caption": "TLS-Vertrauenszertifikat (PEM, optional)",
+            "multiline": true
+        },
+        {
             "type": "Label",
             "caption": "Autor: Matthias Vogel"
         }
