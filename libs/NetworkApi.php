@@ -28,8 +28,13 @@ final class MCVNetworkApi
             if (!defined('CURLOPT_CAINFO_BLOB') || !function_exists('openssl_x509_read')) {
                 throw new RuntimeException('Dieses Symcon unterstützt kein eigenes TLS-Vertrauenszertifikat.');
             }
+            $base64 = preg_replace('/\s+/', '', $trustedCertificate);
+            if (preg_match('/\A[A-Za-z0-9+\/=]+\z/', $base64) && base64_decode($base64, true) !== false) {
+                $trustedCertificate = "-----BEGIN CERTIFICATE-----\n"
+                    . chunk_split($base64, 64, "\n") . "-----END CERTIFICATE-----";
+            }
             if (!preg_match('/\A(?:-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+\/=\s]+-----END CERTIFICATE-----\s*)+\z/', $trustedCertificate)
-                || openssl_x509_read($trustedCertificate) === false) {
+                || @openssl_x509_read($trustedCertificate) === false) {
                 throw new InvalidArgumentException('Bitte ein öffentliches Zertifikat im PEM-Format einfügen.');
             }
             $this->tlsOptions[CURLOPT_CAINFO_BLOB] = $trustedCertificate . "\n";
